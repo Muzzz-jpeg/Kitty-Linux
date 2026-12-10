@@ -1,0 +1,26 @@
+#!/bin/sh
+set -e
+chmod +x /usr/local/bin/kitty-session /usr/local/bin/kitty-modectl /usr/local/bin/kitty-dock-debug
+chmod 644 /usr/local/lib/kitty/*.py
+chmod +x /usr/local/lib/kitty/kitty_shell.py
+
+# Openbox config = Debian's stock rc.xml + our theme, button layout and a mode-toggle hotkey
+python3 - <<'PY'
+import re
+x = open("/etc/xdg/openbox/rc.xml").read()
+x = re.sub(r"(<theme>\s*<name>)[^<]*(</name>)", r"\1Kitty\2", x, count=1)
+x = re.sub(r"<titleLayout>[^<]*</titleLayout>", "<titleLayout>CIML</titleLayout>", x, count=1)
+binds = ('  <keybind key="W-F12"><action name="Execute"><command>kitty-modectl toggle</command></action></keybind>\n'
+         '  <keybind key="W-q"><action name="Close"/></keybind>\n'
+         '  <keybind key="XF86AudioRaiseVolume"><action name="Execute"><command>kitty-modectl vol-up</command></action></keybind>\n'
+         '  <keybind key="XF86AudioLowerVolume"><action name="Execute"><command>kitty-modectl vol-down</command></action></keybind>\n'
+         '  <keybind key="XF86AudioMute"><action name="Execute"><command>kitty-modectl mute</command></action></keybind>\n')
+x = x.replace("</keyboard>", binds + "</keyboard>", 1)
+open("/etc/kitty/openbox-rc.xml", "w").write(x)
+PY
+
+# branding
+sed -i --follow-symlinks 's/^NAME=.*/NAME="Kitty Linux"/; s/^PRETTY_NAME=.*/PRETTY_NAME="Kitty Linux 1.0 (Debian 12)"/' /etc/os-release || true
+echo "Kitty Linux \n \l" > /etc/issue
+python3 -m compileall -q /usr/local/lib/kitty || true
+systemctl enable lightdm.service NetworkManager.service 2>/dev/null || true

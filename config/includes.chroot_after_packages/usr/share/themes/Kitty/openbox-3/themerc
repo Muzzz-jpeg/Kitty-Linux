@@ -1,0 +1,49 @@
+! Kitty - light, flat Openbox theme (picom adds the rounded corners)
+border.width: 1
+padding.width: 8
+padding.height: 6
+window.handle.width: 0
+window.client.padding.width: 0
+window.label.text.justify: center
+window.active.border.color: #ffffff
+window.inactive.border.color: #c9d1de
+window.active.title.separator.color: #e3e8f0
+window.inactive.title.separator.color: #e3e8f0
+window.active.title.bg: flat solid
+window.active.title.bg.color: #f4f7fb
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #e4e9f1
+window.active.label.bg: parentrelative
+window.inactive.label.bg: parentrelative
+window.active.label.text.color: #1b2433
+window.inactive.label.text.color: #7a8599
+window.active.button.unpressed.bg: flat solid
+window.active.button.unpressed.bg.color: #f4f7fb
+window.active.button.unpressed.image.color: #3b4658
+window.active.button.pressed.bg: flat solid
+window.active.button.pressed.bg.color: #d5dcea
+window.active.button.pressed.image.color: #1b2433
+window.active.button.hover.bg: flat solid
+window.active.button.hover.bg.color: #e3e9f4
+window.active.button.hover.image.color: #1b2433
+window.inactive.button.unpressed.bg: flat solid
+window.inactive.button.unpressed.bg.color: #e4e9f1
+window.inactive.button.unpressed.image.color: #98a2b3
+window.active.client.color: #ffffff
+window.inactive.client.color: #ffffff
+menu.border.color: #c9d1de
+menu.border.width: 1
+menu.title.bg: flat solid
+menu.title.bg.color: #f4f7fb
+menu.title.text.color: #1b2433
+menu.items.bg: flat solid
+menu.items.bg.color: #ffffff
+menu.items.text.color: #1b2433
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #4a8cff
+menu.items.active.text.color: #ffffff
+osd.bg: flat solid
+osd.bg.color: #f4f7fb
+osd.label.bg: parentrelative
+osd.label.text.color: #1b2433
+osd.border.color: #c9d1de

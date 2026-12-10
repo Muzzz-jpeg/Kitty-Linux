@@ -1,0 +1,4 @@
+#!/bin/sh
+[ -d binary ] && cd binary
+sed -i 's/Debian GNU\/Linux/Kitty Linux/g; s/Live system/Kitty Linux/g' boot/grub/*.cfg isolinux/*.cfg 2>/dev/null || true
+exit 0

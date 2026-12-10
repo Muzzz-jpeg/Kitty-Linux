@@ -1,0 +1,22 @@
+#!/bin/sh
+# Best effort: the HP x2 10 has a 32-bit UEFI on a 64-bit CPU, so the ISO needs EFI/boot/bootia32.efi.
+# live-build normally adds it already; if it didn't, build one with grub-mkstandalone. Never fails the build.
+[ -d binary ] && cd binary
+EFI=boot/grub/efi.img
+[ -f "$EFI" ] || { echo "ia32-efi: no efi.img, skipping"; exit 0; }
+if mdir -i "$EFI" ::EFI/boot 2>/dev/null | grep -qi bootia32; then echo "ia32-efi: already present"; exit 0; fi
+(
+  set -e
+  cat > /tmp/ia32.cfg <<'CFG'
+search --no-floppy --file --set=root /.disk/info
+set prefix=($root)/boot/grub
+configfile ($root)/boot/grub/grub.cfg
+CFG
+  grub-mkstandalone -O i386-efi -o /tmp/bootia32.efi \
+    --modules="part_gpt part_msdos fat iso9660 search normal linux configfile" "boot/grub/grub.cfg=/tmp/ia32.cfg"
+  mmd -i "$EFI" ::EFI ::EFI/boot 2>/dev/null || true
+  mcopy -o -i "$EFI" /tmp/bootia32.efi ::EFI/boot/bootia32.efi
+  mkdir -p EFI/boot && cp /tmp/bootia32.efi EFI/boot/bootia32.efi
+  echo "ia32-efi: added bootia32.efi"
+) || echo "ia32-efi: could not add it automatically (build.sh will tell you if it is missing)"
+exit 0

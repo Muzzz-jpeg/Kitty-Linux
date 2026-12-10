@@ -1,0 +1,17 @@
+#!/bin/sh
+# Kitty Linux X session
+export XDG_CURRENT_DESKTOP=Kitty
+export XDG_SESSION_DESKTOP=kitty
+mkdir -p "$HOME/.config/kitty" "$HOME/.cache"
+[ -f "$HOME/.config/kitty/dock.conf" ] || cp /etc/kitty/dock.conf "$HOME/.config/kitty/dock.conf"
+xsetroot -solid '#14203a'
+feh --no-fehbg --bg-fill /usr/share/backgrounds/kitty/kitty-default.png &
+# glass compositor: GL blur first, plain translucency if GL is unavailable
+( picom --config /etc/kitty/picom.conf >"$HOME/.cache/picom.log" 2>&1 \
+  || picom --config /etc/kitty/picom.conf --backend xrender --blur-method none >>"$HOME/.cache/picom.log" 2>&1 ) &
+# shell supervisor: restart if it ever crashes
+( while true; do
+    python3 /usr/local/lib/kitty/kitty_shell.py >>"$HOME/.cache/kitty-shell.log" 2>&1
+    sleep 1
+  done ) &
+exec openbox --config-file /etc/kitty/openbox-rc.xml

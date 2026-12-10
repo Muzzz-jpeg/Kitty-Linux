@@ -1,0 +1,75 @@
+# --- base / boot ---
+live-boot
+live-config
+live-config-systemd
+sudo
+locales
+keyboard-configuration
+tzdata
+systemd-zram-generator
+grub-efi-ia32-bin
+grub-efi-amd64-bin
+# --- X11 + glass compositor + window manager ---
+xserver-xorg-core
+xserver-xorg-input-libinput
+xinit
+x11-utils
+x11-xserver-utils
+libgl1-mesa-dri
+libglx-mesa0
+picom
+openbox
+feh
+lightdm
+lightdm-gtk-greeter
+dbus-x11
+# --- shell runtime (Python + GTK3 + udev) ---
+python3
+python3-gi
+python3-gi-cairo
+python3-cairo
+python3-pyudev
+gir1.2-gtk-3.0
+gir1.2-gdkpixbuf-2.0
+gir1.2-wnck-3.0
+libgtk-3-0
+# --- look ---
+fonts-inter
+fonts-dejavu-core
+papirus-icon-theme
+adwaita-icon-theme
+# --- audio (animation sounds) ---
+pipewire-audio
+pipewire-bin
+alsa-utils
+alsa-ucm-conf
+pulseaudio-utils
+firmware-intel-sound
+# --- network + hardware firmware (Atom tablet: Wi-Fi/BT vary by unit) ---
+network-manager
+wpasupplicant
+iw
+rfkill
+firmware-realtek
+firmware-brcm80211
+firmware-iwlwifi
+firmware-atheros
+firmware-misc-nonfree
+# --- apps ---
+firefox-esr
+pcmanfm
+mousepad
+xterm
+onboard
+gvfs
+udisks2
+xdg-utils
+# --- installer (to put Kitty Linux on the eMMC) ---
+calamares
+calamares-settings-debian
+rsync
+squashfs-tools
+parted
+gdisk
+dosfstools
+e2fsprogs

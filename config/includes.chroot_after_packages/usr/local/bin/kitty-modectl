@@ -1,0 +1,5 @@
+#!/bin/sh
+# kitty-modectl attach|detach|toggle|mac|ipad|plug|vol-up|vol-down|mute  - drive the shell by hand (handy for testing the animations)
+F="${XDG_RUNTIME_DIR:-/tmp}/kitty-shell.fifo"
+[ -p "$F" ] || { echo "kitty-shell is not running" >&2; exit 1; }
+echo "${1:-toggle}" > "$F"

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Kitty
+Comment=Kitty Linux liquid glass desktop
+Exec=/usr/local/bin/kitty-session
+Type=Application
+DesktopNames=Kitty

@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Prints keyboard-ish udev events. Attach/remove the dock keyboard and note the device NAME,
+then set match_name in ~/.config/kitty/dock.conf if the default detection misfires."""
+import pyudev
+
+ctx = pyudev.Context()
+print("Keyboards present right now:")
+for d in ctx.list_devices(subsystem="input", ID_INPUT_KEYBOARD="1"):
+    if d.device_node:
+        p = d.parent
+        print("  %-18s name=%r bus=%s" % (d.device_node, (p.get("NAME") if p else "") , d.get("ID_BUS")))
+print("\nWatching input events (Ctrl+C to quit)...")
+mon = pyudev.Monitor.from_netlink(ctx)
+mon.filter_by("input")
+for d in iter(mon.poll, None):
+    if d.device_node:
+        p = d.parent
+        print("%-7s %-18s name=%r keyboard=%s bus=%s" % (d.action, d.device_node, (p.get("NAME") if p else ""),
+                                                          d.get("ID_INPUT_KEYBOARD"), d.get("ID_BUS")), flush=True)
