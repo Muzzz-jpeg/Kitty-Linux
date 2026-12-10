@@ -1,0 +1,20 @@
+name: Build Kitty Linux ISO
+on:
+  workflow_dispatch: {}
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android || true
+      - name: Build inside Debian 12
+        run: |
+          docker run --rm --privileged -v "$PWD:/kitty" -w /kitty debian:bookworm bash ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kitty-linux-iso
+          path: kitty-linux-*.iso
+          compression-level: 0
+          retention-days: 7
